@@ -25,13 +25,15 @@ const appel = (titre, texte, sujet, WHATSAPP) => `
 
 const etapes = (liste) => `<ol class="etapes">${liste.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>`;
 
-const telechargement = ({ nom, version, taille, systeme, lien, notes, empreinte, texte, liste, note }) => `
+const telechargement = ({ nom, version, taille, systeme, lien, notes, empreinte, texte, liste, note, reprise }) => `
 <section class="bande" id="telecharger"><div class="cadre deux">
   <div><h2>Installer ${nom}</h2><p>${texte}</p>${etapes(liste)}</div>
   <div class="fiche">
     <h3>${nom} pour Windows</h3>
     <dl><div><dt>Version</dt><dd>${version}</dd></div><div><dt>Taille</dt><dd>${taille}</dd></div><div><dt>Système</dt><dd>${systeme}</dd></div></dl>
-    <a class="bouton" href="${lien}">Télécharger l’installateur</a>
+    ${reprise ? `<a class="bouton" href="${reprise}" download>Installer ${nom}</a>
+    <p class="note">Ce petit programme télécharge le logiciel et reprend tout seul si la connexion coupe. Gardez sa fenêtre ouverte.</p>
+    <a class="lien" href="${lien}">Télécharger directement (connexion rapide)</a>` : `<a class="bouton" href="${lien}">Télécharger l’installateur</a>`}
     <a class="lien" href="${notes}" target="_blank" rel="noopener">Notes de version</a>
     <p class="note">${note}</p>
     <details><summary>Vérifier le fichier</summary><p>Empreinte SHA-256 :</p><code>${empreinte}</code><p><a class="lien" href="ressources.html#verifier">Comment vérifier un fichier</a></p></details>
@@ -360,12 +362,12 @@ ${[
   ])}
 </div></section>
 ${telechargement({
-    nom: 'SCPT Studio', version: 'Essai 2.0.0-alpha.24', taille: '591 Mo', systeme: 'Windows 10 ou 11, 64 bits',
+    nom: 'SCPT Studio', version: 'Essai 2.0.0-alpha.24', taille: '591 Mo', systeme: 'Windows 10 ou 11, 64 bits', reprise: 'telechargements/Installer-SCPT.cmd',
     lien: 'https://github.com/DANIELKIKUNDA/SCPT/releases/download/v2.0.0-alpha.24/SCPT-V2-Preview-Setup-2.0.0-alpha.24.exe',
     notes: 'https://github.com/DANIELKIKUNDA/SCPT/releases/tag/v2.0.0-alpha.24',
     empreinte: '976d1f1cd0a28171d5b2d44c473dcd125f163c826c713132c67cb6635b571475',
     texte: 'Un seul gros téléchargement. Ensuite, SCPT récupère seulement ce qui change et propose « Mettre à jour ».',
-    liste: [['Téléchargez l’installateur', 'Prévoyez une bonne connexion pour cette première fois.'], ['Ouvrez le fichier reçu', 'Si Windows affiche « Éditeur inconnu », vérifiez que le fichier vient bien de cette page, puis choisissez « Informations complémentaires » et « Exécuter quand même ».'], ['Lancez SCPT V2 Preview', 'Son raccourci est sur le bureau.']],
+    liste: [['Cliquez sur « Installer SCPT Studio »', 'Un très petit fichier arrive. Si Chrome demande une confirmation, choisissez « Conserver ».'], ['Ouvrez ce fichier', 'Si Windows affiche un avertissement, vérifiez que le fichier vient bien de cette page, puis choisissez « Informations complémentaires » et « Exécuter quand même ».'], ['Laissez la fenêtre ouverte', 'Le téléchargement avance, même après une coupure. L’installation s’ouvre à la fin.']],
     note: 'Version d’essai, en cours de mise au point. L’installateur n’est pas encore signé.',
   })}`,
   },

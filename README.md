@@ -22,3 +22,5 @@ Les pages HTML de la racine sont produites par un script. Ne les modifiez pas à
 ## Nouvelle version de SCPT ou d’Horaire Pro
 
 Mettez à jour ensemble la version, la taille, le lien et l’empreinte SHA-256 dans `source/pages.mjs`.
+
+Pour SCPT, mettez aussi à jour `telechargements/Installer-SCPT.cmd` (lien, taille, empreinte).
