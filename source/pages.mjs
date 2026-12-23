@@ -1,5 +1,7 @@
 const apercu = (l, premier) => l.marque
   ? `<div class="marque-produit"><img src="${l.marque}" width="760" height="760" alt="Logo ${l.nom}" loading="lazy"></div>`
+  : l.video
+  ? `<div class="ecrans"><video src="${l.video}" poster="${l.image}" width="1280" height="680" controls muted playsinline preload="none" data-lecture aria-label="${l.alt}"></video></div>`
   : `<div class="ecrans${l.telephone ? ' avec-telephone' : ''}"><img src="${l.image}" width="${l.taille[0]}" height="${l.taille[1]}" alt="${l.alt}"${premier ? ' fetchpriority="high"' : ' loading="lazy"'}>${l.telephone ? `<img class="telephone" src="${l.telephone}" width="${l.telephoneTaille?.[0] ?? 520}" height="${l.telephoneTaille?.[1] ?? 1125}" alt="Le même logiciel sur téléphone"${premier ? '' : ' loading="lazy"'}>` : ''}</div>`;
 
 const etat = (l) => `<span class="etat etat-${l.ton}">${l.etat}</span>`;
@@ -68,6 +70,14 @@ ${logiciels.map((l, i) => `      <article class="choix-vue" id="vue-${l.id}"${i 
     </div>
   </div>
 </section>
+
+<section class="partie-encre preuve"><div class="cadre">
+  <h2>Déjà en service</h2>
+  <div class="preuve-grille">
+    <a href="atelier-pro.html"><strong>AtelierPro</strong><p>Notre premier logiciel. En production depuis 2026, il suit les commandes, la caisse et les couturiers d’un atelier.</p></a>
+    <a href="edusync.html"><strong>EduSync</strong><p>En production dans une école, où il tient les inscriptions, les frais et la caisse.</p></a>
+  </div>
+</div></section>
 
 <section class="partie"><div class="cadre">
   <div class="tete-partie"><h2>Nos logiciels</h2><a class="lien" href="logiciels.html">Tout voir en détail</a></div>
@@ -223,6 +233,11 @@ ${appel('Voyez EduSync avec la structure de votre école.', 'Dites-nous vos sect
   <div class="produit-texte"><h1>AtelierPro</h1><p class="chapeau">Tout l’atelier de couture dans une application : qui a commandé quoi, pour quand, et combien reste à payer.</p>
   <div class="actions"><a class="bouton bouton-encre" href="contact.html?sujet=atelier-pro">Demander une démo</a><a class="bouton bouton-ligne" href="#ecrans">Voir les écrans</a></div></div>
   ${apercu(trouve('atelier-pro'), true)}
+</div></section>
+
+<section class="partie-encre preuve"><div class="cadre deux">
+  <h2>En production depuis 2026</h2>
+  <p class="preuve-texte">AtelierPro n’est pas un prototype. C’est le premier logiciel de VolcanoTech, utilisé en conditions réelles et amélioré au fil de cet usage.</p>
 </div></section>
 
 <section class="partie"><div class="cadre">
@@ -389,11 +404,21 @@ ${telechargement({
   <dl class="raisons">
     <div><dt>Partir du métier</dt><dd>Un logiciel commence chez l’utilisateur : son cahier, sa caisse, son emploi du temps.</dd></div>
     <div><dt>Rester simple</dt><dd>Un écran doit se comprendre sans formation longue, sur un téléphone ordinaire.</dd></div>
-    <div><dt>Dire l’état réel</dt><dd>Une version d’essai est annoncée comme telle. Vous savez toujours ce que vous installez.</dd></div>
+    <div><dt>Dire l’état réel</dt><dd>Un logiciel en service, une préversion, un essai : chacun est annoncé comme tel. Vous savez toujours ce que vous installez.</dd></div>
     <div><dt>Avancer par étapes</dt><dd>Nous livrons une partie utile, puis nous l’améliorons avec ceux qui l’emploient.</dd></div>
   </dl>
 </div></section>
-<section class="partie partie-claire"><div class="cadre">
+<section class="partie partie-claire"><div class="cadre deux">
+  <div><h2>Notre parcours</h2><p>Un premier logiciel, puis cinq, en moins d’un an.</p></div>
+  <dl class="raisons parcours">
+    <div><dt>Début 2026</dt><dd><strong>AtelierPro</strong> est le premier logiciel de VolcanoTech, et le premier mis en production.</dd></div>
+    <div><dt>Automne 2026</dt><dd><strong>Horaire Pro</strong> ouvre son portail en ligne et sa préversion Windows.</dd></div>
+    <div><dt>Novembre 2026</dt><dd><strong>EduSync</strong> entre en production dans une première école.</dd></div>
+    <div><dt>Décembre 2026</dt><dd><strong>SCPT</strong> sort en version d’essai pour Windows.</dd></div>
+    <div><dt>Ensuite</dt><dd><strong>EduNova</strong> s’ouvrira aux étudiants des universités.</dd></div>
+  </dl>
+</div></section>
+<section class="partie"><div class="cadre">
   <div class="tete-partie"><h2>Ce que nous avons construit</h2><a class="lien" href="logiciels.html">Tous nos logiciels</a></div>
   ${registre(logiciels)}
 </div></section>

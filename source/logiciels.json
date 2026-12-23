@@ -26,7 +26,8 @@
     "phrase": "Le chapitre écrit devient une vidéo expliquée, avec schémas, voix et sous-titres.",
     "etat": "Version d’essai", "ton": "essai", "support": "Ordinateur Windows",
     "image": "assets/captures/scpt-quadratique.webp", "taille": [1080, 574],
-    "alt": "SCPT : résolution animée d’une équation du second degré"
+    "alt": "SCPT : résolution animée d’une équation du second degré",
+    "video": "assets/videos/scpt-equation.mp4"
   },
   {
     "id": "edunova", "nom": "EduNova", "domaine": "Écoles et université",
@@ -41,7 +42,7 @@
     "public": "Ateliers de couture",
     "choix": "Je dirige un atelier de couture",
     "phrase": "Commandes, retouches, mesures, caisse et stock dans une seule application.",
-    "etat": "Sur démonstration", "ton": "pret", "support": "Téléphone et ordinateur",
+    "etat": "En service", "ton": "pret", "support": "Téléphone et ordinateur",
     "image": "assets/captures/desktop-02-dashboard-caissier.webp", "taille": [1440, 960],
     "alt": "AtelierPro : la caisse du jour avec les montants en francs congolais",
     "telephone": "assets/captures/mobile-05-commandes.webp"

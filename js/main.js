@@ -42,6 +42,18 @@ document.querySelectorAll('[data-choix]').forEach((bloc) => {
   }));
 });
 
+// Vidéos : elles se lancent à l'écran, sauf si la personne limite les animations ou les données.
+const videos = document.querySelectorAll('[data-lecture]');
+if (videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const oeil = new IntersectionObserver((vues) => vues.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting && !target.dataset.vue) {
+      target.dataset.vue = '1';
+      target.play().catch(() => {});
+    } else if (!isIntersecting) target.pause();
+  }), { threshold: 0.5 });
+  videos.forEach((v) => oeil.observe(v));
+}
+
 // Captures : agrandir sans quitter la page.
 const liens = document.querySelectorAll('[data-agrandir]');
 if (liens.length && 'showModal' in HTMLDialogElement.prototype) {

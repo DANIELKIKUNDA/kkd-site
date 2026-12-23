@@ -131,6 +131,20 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .etapes p { margin-top: 4px; }
 .bande .etapes { margin-top: 32px; }
 
+/* Preuve : ce qui travaille déjà */
+.preuve { padding: clamp(48px, 6vw, 80px) 0; }
+.preuve-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; margin-top: 32px; }
+.preuve-grille a { display: block; padding-top: 22px; border-top: 3px solid var(--lave); text-decoration: none; }
+.preuve-grille strong { color: var(--blanc); font-size: clamp(1.7rem, 3vw, 2.4rem); font-stretch: 118%; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
+.preuve-grille a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.preuve-grille p { max-width: 46ch; margin-top: 10px; }
+.preuve-texte { font-size: 1.2rem; }
+.preuve :focus-visible { outline-color: var(--lave); }
+.parcours > div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; }
+.parcours dt { margin: 0; }
+.parcours strong { color: var(--basalte); }
+.ecrans video { display: block; width: 100%; height: auto; border-radius: 6px; background: #061624; box-shadow: 0 0 0 1px rgb(21 25 29 / 12%), 0 24px 50px rgb(21 25 29 / 24%); }
+
 /* Une journée d'école : une grande image, deux plus petites */
 .journee { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px 44px; margin-top: 44px; }
 .journee a { text-decoration: none; }
@@ -282,7 +296,9 @@ code { display: block; margin: 10px 0; padding: 12px 14px; background: var(--bru
   .choix-scene::before { inset: 0 -20px; clip-path: polygon(0 0, 100% 34px, 100% 100%, 0 100%); }
   .choix-texte { grid-template-columns: 1fr; gap: 12px; margin-left: 0; }
   .registre a { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
-  .roles, .journee, .raisons-duo { grid-template-columns: 1fr; gap: 36px; }
+  .preuve-grille { gap: 36px; }
+  .parcours > div { gap: 4px; }
+  .roles, .journee, .raisons-duo, .preuve-grille, .parcours > div { grid-template-columns: 1fr; gap: 36px; }
   .raisons-duo { gap: 0; }
   .raisons-duo > div:nth-child(2) { padding-top: 22px; border-top: 1px solid #bfc8cf; }
   .journee a:first-child h3 { font-size: 1.35rem; }
