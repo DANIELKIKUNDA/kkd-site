@@ -1,391 +1,118 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<!-- Page construite par source/construire.mjs : modifiez source/, pas ce fichier. -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AtelierPro | Logiciel de gestion pour atelier de couture</title>
-  <meta name="description" content="AtelierPro est le logiciel VolcanoTech pour gérer un atelier de couture : commandes, retouches, caisse, clients, stock, rôles équipe et tableaux de bord.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AtelierPro, gestion d’atelier de couture | VolcanoTech</title>
+  <meta name="description" content="AtelierPro réunit commandes, retouches, mesures, caisse, stock et rôles de l’équipe d’un atelier de couture, sur téléphone et ordinateur.">
   <link rel="canonical" href="https://volcanotech.app/atelier-pro.html">
-  <meta name="theme-color" content="#ff5722">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CD">
+  <meta property="og:title" content="AtelierPro, gestion d’atelier de couture | VolcanoTech">
+  <meta property="og:description" content="AtelierPro réunit commandes, retouches, mesures, caisse, stock et rôles de l’équipe d’un atelier de couture, sur téléphone et ordinateur.">
   <meta property="og:url" content="https://volcanotech.app/atelier-pro.html">
-  <meta property="og:site_name" content="VolcanoTech">
-  <meta property="og:title" content="AtelierPro | Logiciel de gestion pour atelier de couture">
-  <meta property="og:description" content="Commandes, retouches, caisse, dossiers clients, stock et tableaux de bord dans une application moderne pour ateliers de couture.">
-  <meta property="og:image" content="https://volcanotech.app/assets/ksg-final/desktop-01-dashboard-proprietaire.png">
+  <meta property="og:image" content="https://volcanotech.app/assets/images/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AtelierPro | Logiciel de gestion pour atelier de couture">
-  <meta name="twitter:description" content="Une solution moderne pour suivre commandes, caisse, clients, stock et équipes dans un atelier de couture.">
-  <meta name="twitter:image" content="https://volcanotech.app/assets/ksg-final/desktop-01-dashboard-proprietaire.png">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/pages/atelier-pro.css">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://volcanotech.app/#organization",
-          "name": "VolcanoTech",
-          "url": "https://volcanotech.app/",
-          "logo": "https://volcanotech.app/assets/images/volcanotech-logo-optimized.png",
-          "areaServed": "CD",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+243977712959",
-            "contactType": "customer support",
-            "areaServed": "CD",
-            "availableLanguage": ["fr"]
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://volcanotech.app/atelier-pro.html#software",
-          "name": "AtelierPro",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Web, Mobile",
-          "description": "Logiciel de gestion pour ateliers de couture : commandes, retouches, caisse, dossiers clients, stock, rôles équipe et tableaux de bord.",
-          "image": "https://volcanotech.app/assets/ksg-final/desktop-01-dashboard-proprietaire.png",
-          "publisher": {
-            "@id": "https://volcanotech.app/#organization"
-          },
-          "offers": {
-            "@type": "Offer",
-            "availability": "https://schema.org/InStock",
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "priceCurrency": "USD"
-            }
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://volcanotech.app/atelier-pro.html#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "AtelierPro fonctionne-t-il sans connexion internet stable ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AtelierPro est pensé pour les réalités locales et les connexions instables. Les workflows essentiels restent simples à utiliser, avec une approche offline-first selon la configuration du projet."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "AtelierPro fonctionne-t-il sur téléphone ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Oui. L'interface est mobile-first et adaptée aux responsables, caissiers et couturiers qui travaillent souvent depuis un téléphone."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quelles parties de l'atelier peut-on gérer ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AtelierPro permet de suivre les commandes, retouches, dossiers clients, caisse, paiements, stock, ventes et tableaux de bord."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "VolcanoTech accompagne-t-il l'installation et la formation ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Oui. VolcanoTech accompagne la prise en main afin que l'équipe comprenne les rôles, les écrans et les habitudes de gestion à adopter."
-              }
-            }
-          ]
-        }
-      ]
-    }
-  </script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="header">
-  <nav class="navbar container" aria-label="Navigation principale">
-    <a href="index.html" class="logo brand-mark" aria-label="VolcanoTech - Accueil">
-      <img src="assets/images/volcanotech-logo-optimized.png" alt="VolcanoTech" class="brand-logo" fetchpriority="high">
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="menu">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="solutions.html">Solutions</a></li>
-      <li><a href="atelier-pro.html" aria-current="page">AtelierPro</a></li>
-      <li><a href="horaire-pro.html">Horaire Pro</a></li>
-      <li><a href="scpt.html">SCPT</a></li>
-      <li><a href="a_propos.html">À propos</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li class="nav-more">
-        <button type="button" class="nav-more-toggle" aria-expanded="false">Plus</button>
-        <ul class="nav-submenu">
-          <li><a href="projets.html">Projets</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-          <li><a href="livres.html">Documents</a></li>
-          <li><a href="tutoriels.html">Guides</a></li>
-        </ul>
-      </li>
-    </ul>
-    <a href="contact.html" class="btn btn-primary nav-cta">Demander une démo</a>
-  </nav>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="cadre entete-ligne">
+    <a class="marque" href="index.html" aria-label="VolcanoTech, accueil"><img src="assets/images/logo-volcanotech.webp" width="420" height="287" alt="VolcanoTech"></a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <div class="menu-groupe">
+        <button type="button" class="menu-ouvrir est-ici" aria-expanded="false" aria-controls="menu-logiciels">Logiciels</button>
+        <div class="menu-liste" id="menu-logiciels">
+          <a href="atelier-pro.html" aria-current="page"><strong>AtelierPro</strong><span>Ateliers de couture</span></a>
+          <a href="horaire-pro.html"><strong>Horaire Pro</strong><span>Écoles</span></a>
+          <a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a>
+          <a class="menu-tous" href="logiciels.html"><strong>Tous nos logiciels</strong></a>
+        </div>
+      </div>
+      <a href="ressources.html">Ressources</a>
+      <a href="a_propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="bouton bouton-petit" href="contact.html?sujet=demo">Demander une démo</a>
+    </nav>
+  </div>
 </header>
+<main id="contenu">
+<section class="produit-tete"><div class="cadre">
+  <div class="produit-texte"><h1>AtelierPro</h1><p class="chapeau">Tout l’atelier de couture dans une application : qui a commandé quoi, pour quand, et combien reste à payer.</p>
+  <div class="actions"><a class="bouton bouton-encre" href="contact.html?sujet=atelier-pro">Demander une démo</a><a class="bouton bouton-ligne" href="#ecrans">Voir les écrans</a></div></div>
+  <div class="ecrans avec-telephone"><img src="assets/captures/desktop-02-dashboard-caissier.webp" width="1440" height="960" alt="AtelierPro : la caisse du jour avec les montants en francs congolais" fetchpriority="high"><img class="telephone" src="assets/captures/mobile-05-commandes.webp" width="520" height="1125" alt="Le même logiciel sur téléphone"></div>
+</div></section>
 
-<main>
-  <section class="hero product-hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Produit phare VolcanoTech</p>
-        <h1>Atelier Pro, le système complet pour piloter un atelier de couture.</h1>
-        <p class="hero-text">
-          Suivez les commandes, retouches, clients, caisse, stock et rôles de votre équipe
-          dans une interface moderne conçue pour les réalités locales.
-        </p>
-        <div class="hero-actions" aria-label="Actions principales">
-          <a href="contact.html" class="btn btn-primary">Demander une démo</a>
-          <a href="#captures" class="btn btn-outline">Voir les captures</a>
-        </div>
-        <div class="trust-row" aria-label="Points forts Atelier Pro">
-          <span>Propriétaire</span>
-          <span>Caissier</span>
-          <span>Couturier</span>
-          <span>Offline-first</span>
-        </div>
-      </div>
+<section class="partie"><div class="cadre">
+  <h2>Chacun voit ce qui le concerne</h2>
+  <div class="roles">
+    <article><img src="assets/captures/mobile-01-dashboard-proprietaire.webp" width="520" height="1125" alt="Tableau de bord du propriétaire sur téléphone" loading="lazy"><h3>Le propriétaire</h3><p>L’état de l’atelier aujourd’hui : travaux en cours, argent en caisse, argent encore attendu.</p></article>
+    <article><img src="assets/captures/mobile-04-caisse-intelligente.webp" width="520" height="1125" alt="Caisse du jour sur téléphone" loading="lazy"><h3>Le caissier</h3><p>Les avances, les paiements, les dépenses et la clôture de la caisse.</p></article>
+    <article><img src="assets/captures/mobile-03-dashboard-couturier.webp" width="520" height="1125" alt="Travaux du couturier sur téléphone" loading="lazy"><h3>Le couturier</h3><p>Les pièces à faire aujourd’hui, celles en retard et celles déjà terminées.</p></article>
+  </div>
+</div></section>
 
-      <div class="hero-visual product-device-stage" aria-label="Aperçu réel d'Atelier Pro">
-        <a href="#captures" class="laptop-frame media-link" aria-label="Voir les captures desktop Atelier Pro">
-          <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <img src="assets/ksg-final/desktop-01-dashboard-proprietaire.png" alt="Dashboard propriétaire Atelier Pro" fetchpriority="high" decoding="async">
-        </a>
-        <a href="#captures" class="mobile-frame media-link" aria-label="Voir les captures mobile Atelier Pro">
-          <img src="assets/ksg-final/mobile-01-dashboard-proprietaire.png" alt="Dashboard propriétaire mobile Atelier Pro" fetchpriority="high" decoding="async">
-        </a>
-        <div class="floating-card revenue-card"><span>Rôles</span><strong>3 vues</strong></div>
-        <div class="floating-card sync-card"><span>Gestion</span><strong>Complète</strong></div>
-      </div>
-    </div>
-  </section>
+<section class="partie partie-claire"><div class="cadre deux">
+  <div><h2>De la commande à la livraison</h2><p>Rien ne se perd entre le carnet, la caisse et la machine à coudre.</p></div>
+  <ol class="etapes"><li><h3>Enregistrer</h3><p>Le client, ses mesures, l’article, l’avance et la date promise.</p></li><li><h3>Produire</h3><p>Le couturier suit ses travaux dans l’ordre des priorités.</p></li><li><h3>Encaisser</h3><p>Chaque paiement met à jour le solde de la commande.</p></li><li><h3>Livrer</h3><p>La commande reste visible jusqu’à sa remise au client.</p></li></ol>
+</div></section>
 
-  <section class="proof-strip">
-    <div class="container proof-grid">
-      <article>
-        <span>Vision propriétaire</span>
-        <strong>Tableau de bord complet pour piloter l'activité.</strong>
-        <a href="#captures" class="inline-card-link">Voir l'écran</a>
-      </article>
-      <article>
-        <span>Vue caissier</span>
-        <strong>Caisse intelligente pour suivre avances, paiements et mouvements.</strong>
-        <a href="#captures" class="inline-card-link">Voir la caisse</a>
-      </article>
-      <article>
-        <span>Vue couturier</span>
-        <strong>Suivi opérationnel des travaux et priorités de production.</strong>
-        <a href="#captures" class="inline-card-link">Voir le workflow</a>
-      </article>
-    </div>
-  </section>
+<section class="partie" id="ecrans"><div class="cadre">
+  <h2>Les écrans</h2>
+  <div class="galerie">
+    <figure><a href="assets/captures/desktop-05-commandes.webp" data-agrandir><img src="assets/captures/desktop-05-commandes.webp" width="1440" height="960" alt="AtelierPro, écran Commandes" loading="lazy"></a><figcaption><strong>Commandes</strong> Délais et soldes en attente</figcaption></figure>
+    <figure><a href="assets/captures/desktop-06-detail-commande.webp" data-agrandir><img src="assets/captures/desktop-06-detail-commande.webp" width="1440" height="960" alt="AtelierPro, écran Détail d’une commande" loading="lazy"></a><figcaption><strong>Détail d’une commande</strong> Habits, mesures et paiements</figcaption></figure>
+    <figure><a href="assets/captures/desktop-07-retouches.webp" data-agrandir><img src="assets/captures/desktop-07-retouches.webp" width="1440" height="960" alt="AtelierPro, écran Retouches" loading="lazy"></a><figcaption><strong>Retouches</strong> Dépôts, dates et soldes</figcaption></figure>
+    <figure><a href="assets/captures/desktop-08-dossiers-clients.webp" data-agrandir><img src="assets/captures/desktop-08-dossiers-clients.webp" width="1440" height="960" alt="AtelierPro, écran Dossiers" loading="lazy"></a><figcaption><strong>Dossiers</strong> Familles, groupes et clients</figcaption></figure>
+    <figure><a href="assets/captures/desktop-04-caisse-intelligente.webp" data-agrandir><img src="assets/captures/desktop-04-caisse-intelligente.webp" width="1440" height="960" alt="AtelierPro, écran Caisse" loading="lazy"></a><figcaption><strong>Caisse</strong> Entrées, dépenses et résultat du jour</figcaption></figure>
+    <figure><a href="assets/captures/desktop-09-stock-et-vente.webp" data-agrandir><img src="assets/captures/desktop-09-stock-et-vente.webp" width="1440" height="960" alt="AtelierPro, écran Stock et ventes" loading="lazy"></a><figcaption><strong>Stock et ventes</strong> Articles, prix et seuils</figcaption></figure>
+  </div>
+</div></section>
 
-  <section class="section product-section">
-    <div class="container product-grid">
-      <div class="product-copy">
-        <span class="section-kicker">Fonctionnalités</span>
-        <h2>Un outil pensé pour les tâches réelles de l'atelier.</h2>
-        <p>
-          Atelier Pro aide à garder une vue claire sur les commandes, les retouches,
-          les dossiers clients, la caisse, le stock et les ventes sans multiplier les carnets.
-        </p>
-        <div class="feature-list">
-          <span>Commandes</span>
-          <span>Détail commande</span>
-          <span>Retouches</span>
-          <span>Caisse intelligente</span>
-          <span>Dossiers clients</span>
-          <span>Stock & vente</span>
-          <span>Rôles équipe</span>
-        </div>
-      </div>
+<section class="partie partie-claire"><div class="cadre deux">
+  <h2>Questions fréquentes</h2>
+  <div class="questions">
+    <details open><summary>Fonctionne-t-il avec une connexion instable ?</summary><p>Oui. AtelierPro est pensé pour les connexions faibles. Le fonctionnement exact hors ligne dépend de l’installation choisie pour votre atelier.</p></details>
+    <details><summary>Peut-on l’utiliser sur téléphone ?</summary><p>Oui. Le responsable, le caissier et le couturier peuvent travailler depuis leur téléphone.</p></details>
+    <details><summary>Convient-il à un petit atelier qui commence ?</summary><p>Oui. Vous pouvez commencer par les commandes et la caisse, puis utiliser le reste quand l’activité grandit.</p></details>
+    <details><summary>Formez-vous l’équipe ?</summary><p>Oui. Nous montrons à chacun les écrans dont il a besoin.</p></details>
+  </div>
+</div></section>
 
-      <div class="product-showcase real-product-showcase" aria-label="Écrans principaux Atelier Pro">
-        <figure class="analytics-panel screenshot-panel">
-          <img src="assets/ksg-final/desktop-05-commandes.png" alt="Gestion des commandes dans Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>
-            <span>Commandes</span>
-            <strong>Suivi clair des travaux et statuts.</strong>
-            <a href="#captures" class="card-link">Voir plus</a>
-          </figcaption>
-        </figure>
-        <figure class="screenshot-card real-screenshot-card">
-          <img src="assets/ksg-final/desktop-04-caisse-intelligente.png" alt="Caisse intelligente Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>
-            <span>Caisse intelligente</span>
-            <strong>Avances, paiements et mouvements d'argent.</strong>
-            <a href="#captures" class="card-link">Voir plus</a>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section workflow-section">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-kicker">Workflow atelier</span>
-        <h2>De la commande à la livraison, chaque étape reste visible.</h2>
-        <p>Le produit est organisé autour de ce que l'atelier vit chaque jour : enregistrer, suivre, encaisser, produire et décider.</p>
-      </div>
-      <div class="workflow-grid">
-        <article><span>01</span><h3>Enregistrer</h3><p>Créer une commande avec client, mesures, article, avance et délai.</p></article>
-        <article><span>02</span><h3>Produire</h3><p>Suivre les travaux côté couturier avec des priorités plus claires.</p></article>
-        <article><span>03</span><h3>Encaisser</h3><p>Gérer les paiements et la caisse sans perdre le fil.</p></article>
-        <article><span>04</span><h3>Piloter</h3><p>Analyser l'activité avec des tableaux de bord adaptés au responsable.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section screens-section" id="captures">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-kicker">Captures de la version finale</span>
-        <h2>Une interface complète pour les rôles clés de l'atelier.</h2>
-        <p>Les nouvelles captures montrent la dernière version : propriétaire, caissier, couturier, caisse, commandes, retouches, dossiers clients et stock.</p>
-      </div>
-      <div class="screens-grid">
-        <figure class="screen-card screen-card-large">
-          <img src="assets/ksg-final/desktop-01-dashboard-proprietaire.png" alt="Dashboard propriétaire Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Dashboard propriétaire</figcaption>
-          <a href="contact.html" class="screen-link">Demander une démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-02-dashboard-caissier.png" alt="Dashboard caissier Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Dashboard caissier</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-03-dashboard-couturier.png" alt="Dashboard couturier Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Dashboard couturier</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-06-detail-commande.png" alt="Détail commande Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Détail commande</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-08-dossiers-clients.png" alt="Dossiers clients Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Dossiers clients</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-07-retouches.png" alt="Retouches Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Retouches</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-        <figure class="screen-card">
-          <img src="assets/ksg-final/desktop-09-stock-et-vente.png" alt="Stock et vente Atelier Pro" loading="lazy" decoding="async">
-          <figcaption>Stock & vente</figcaption>
-          <a href="contact.html" class="screen-link">Voir en démo</a>
-        </figure>
-      </div>
-      <div class="mobile-screens">
-        <figure><a href="contact.html" class="mobile-screen-link"><img src="assets/ksg-final/mobile-00-connexion-premium.png" alt="Connexion mobile Atelier Pro" loading="lazy" decoding="async"></a></figure>
-        <figure><a href="contact.html" class="mobile-screen-link"><img src="assets/ksg-final/mobile-04-caisse-intelligente.png" alt="Caisse mobile Atelier Pro" loading="lazy" decoding="async"></a></figure>
-        <figure><a href="contact.html" class="mobile-screen-link"><img src="assets/ksg-final/mobile-06-detail-commande.png" alt="Détail commande mobile Atelier Pro" loading="lazy" decoding="async"></a></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section benefit-section">
-    <div class="container benefit-grid">
-      <div>
-        <span class="section-kicker">Impact métier</span>
-        <h2>Un outil pour gagner en contrôle sans compliquer l'atelier.</h2>
-        <p>Atelier Pro remplace les informations dispersées par une interface lisible que le responsable, le caissier et le couturier peuvent comprendre rapidement.</p>
-      </div>
-      <div class="benefit-stack">
-        <article><strong>Moins d'oublis</strong><span>Les commandes et retouches restent visibles jusqu'à la livraison.</span></article>
-        <article><strong>Plus de contrôle</strong><span>La caisse, les avances et les paiements sont suivis proprement.</span></article>
-        <article><strong>Meilleure image</strong><span>Vos clients sentent une organisation plus sérieuse et moderne.</span></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section faq-section" id="faq">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-kicker">Questions fréquentes</span>
-        <h2>Les réponses rapides avant de demander une démo.</h2>
-        <p>Une FAQ courte pour clarifier les points importants sans alourdir la page.</p>
-      </div>
-      <div class="faq-grid">
-        <details class="faq-item" open>
-          <summary>AtelierPro fonctionne-t-il avec une connexion instable ?</summary>
-          <p>Oui. Le produit est pensé pour les réalités locales et les connexions faibles, avec une logique offline-first selon la configuration déployée.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Peut-on utiliser AtelierPro sur téléphone ?</summary>
-          <p>Oui. L'expérience est mobile-first pour permettre au responsable, au caissier ou au couturier de travailler facilement sur mobile.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Qu'est-ce que l'application permet de gérer ?</summary>
-          <p>Commandes, retouches, caisse, dossiers clients, paiements, stock, ventes, rôles équipe et tableaux de bord.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Est-ce adapté à un petit atelier qui commence ?</summary>
-          <p>Oui. AtelierPro peut aider un petit atelier à mieux s'organiser, puis évoluer avec l'activité quand les besoins grandissent.</p>
-        </details>
-        <details class="faq-item">
-          <summary>VolcanoTech accompagne-t-il la formation ?</summary>
-          <p>Oui. L'objectif est que l'équipe sache utiliser les écrans importants et adopte progressivement une gestion plus claire.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final-cta">
-    <div class="container final-cta-inner">
-      <span class="section-kicker">Démonstration</span>
-      <h2>Voyez Atelier Pro en action avec vos propres cas.</h2>
-      <p>Contactez VolcanoTech pour vérifier si Atelier Pro correspond à votre atelier.</p>
-      <div class="hero-actions">
-        <a href="contact.html" class="btn btn-light">Demander une démo</a>
-        <a href="https://wa.me/243977712959" class="btn btn-dark" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      </div>
-    </div>
-  </section>
+<section class="appel"><div class="cadre appel-grille">
+  <div><h2>Voyez AtelierPro avec les commandes de votre atelier.</h2><p>Une démonstration suffit pour savoir s’il vous convient.</p></div>
+  <div class="actions"><a class="bouton bouton-clair" href="contact.html?sujet=atelier-pro">Demander une démo</a><a class="bouton bouton-ligne-claire" href="https://wa.me/243977712959" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</div></section>
 </main>
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-section">
-      <a href="index.html" class="footer-logo-link" aria-label="Retour à l'accueil VolcanoTech">
-        <img src="assets/images/volcanotech-logo-optimized.png" alt="VolcanoTech" class="footer-logo" loading="lazy" decoding="async">
-      </a>
-      <p>Atelier Pro est le produit phare de VolcanoTech pour les ateliers de couture.</p>
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <img src="assets/images/logo-volcanotech.webp" width="420" height="287" alt="VolcanoTech" loading="lazy">
+      <p>Logiciels conçus à Lubumbashi, en République démocratique du Congo.</p>
     </div>
-    <div class="footer-section">
-      <h4>Navigation</h4>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li><a href="atelier-pro.html">AtelierPro</a></li>
-        <li><a href="horaire-pro.html">Horaire Pro</a></li>
-        <li><a href="a_propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+    <div>
+      <h2>Logiciels</h2>
+      <ul><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
     </div>
-    <div class="footer-section">
-      <h4>Contact</h4>
-      <p>Email : contact@volcanotech.cd</p>
-      <p>WhatsApp : +243 97 771 29 59</p>
-      <p>Lubumbashi, RDC</p>
+    <div>
+      <h2>VolcanoTech</h2>
+      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h2>Nous joindre</h2>
+      <ul><li><a href="https://wa.me/243977712959" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+243977712959">+243 977 712 959</a></li><li><a href="https://www.facebook.com/1140079832521152/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/in/daniel-ngwej-78195b3a9" target="_blank" rel="noopener">LinkedIn</a></li></ul>
     </div>
   </div>
-  <div class="footer-bottom"><p>© 2026 VolcanoTech. Tous droits réservés.</p></div>
+  <p class="cadre pied-fin">© 2026 VolcanoTech</p>
 </footer>
-
-<script src="js/main.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

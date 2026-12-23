@@ -1,28 +1,23 @@
 # VolcanoTech
 
-Site vitrine officiel de VolcanoTech, entreprise technologique qui développe des logiciels de gestion, applications mobiles, plateformes web et solutions offline-first adaptées aux réalités locales.
+Site officiel de VolcanoTech : https://volcanotech.app (GitHub Pages, HTML, CSS et JavaScript sans dépendance).
 
-## Produit phare
+## Modifier le site
 
-**Atelier Pro** : application de gestion d’atelier de couture offline-first.
+Les pages HTML de la racine sont produites par un script. Ne les modifiez pas à la main.
 
-**Horaire Pro Studio** : logiciel Windows pour préparer et contrôler les horaires scolaires. La page `horaire-pro.html` renvoie vers l'installateur vérifié publié dans les versions GitHub du projet Horaire Pro.
+1. Modifiez `source/pages.mjs` (textes) ou `source/logiciels.json` (liste des logiciels).
+2. Lancez `node source/construire.mjs`.
+3. Vérifiez, puis enregistrez dans Git les sources et les pages produites.
 
-## Technologies
+## Ajouter un logiciel
 
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
+1. Ajoutez une entrée dans `source/logiciels.json`. Le menu, l’accueil, « Nos logiciels », « À propos », le pied de page et le formulaire se mettent à jour.
+2. Ajoutez sa page dans `source/pages.mjs`. Le nom du fichier est l’`id` suivi de `.html`.
+3. Placez ses images dans `assets/captures`, au format WebP.
 
-## Pages principales
+`ton` vaut `pret` (carré vert) ou `essai` (carré orange). `etat` est le texte affiché.
 
-- Accueil
-- Solutions
-- Atelier Pro
-- À propos
-- Contact
-- Projets
-- Ressources
-- Documents
-- Guides
+## Nouvelle version de SCPT ou d’Horaire Pro
+
+Mettez à jour ensemble la version, la taille, le lien et l’empreinte SHA-256 dans `source/pages.mjs`.

@@ -1,109 +1,90 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<!-- Page construite par source/construire.mjs : modifiez source/, pas ce fichier. -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VolcanoTech | Ressources</title>
-  <meta name="description" content="Ressources VolcanoTech pour comprendre la digitalisation, le mobile-first et les solutions offline-first.">
-  <meta name="theme-color" content="#ff5722">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressources et guides | VolcanoTech</title>
+  <meta name="description" content="Guides courts : installer un logiciel sous Windows, vérifier un fichier téléchargé, passer du cahier au logiciel, travailler avec une connexion faible.">
+  <link rel="canonical" href="https://volcanotech.app/ressources.html">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VolcanoTech | Ressources">
-  <meta property="og:description" content="Guides et ressources pour mieux comprendre les solutions digitales modernes.">
-  <meta property="og:image" content="assets/images/volcanotech-logo-optimized.png">
+  <meta property="og:locale" content="fr_CD">
+  <meta property="og:title" content="Ressources et guides | VolcanoTech">
+  <meta property="og:description" content="Guides courts : installer un logiciel sous Windows, vérifier un fichier téléchargé, passer du cahier au logiciel, travailler avec une connexion faible.">
+  <meta property="og:url" content="https://volcanotech.app/ressources.html">
+  <meta property="og:image" content="https://volcanotech.app/assets/images/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/pages/atelier-pro.css">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="header">
-  <nav class="navbar container" aria-label="Navigation principale">
-    <a href="index.html" class="logo brand-mark" aria-label="VolcanoTech - Accueil">
-      <img src="assets/images/volcanotech-logo-optimized.png" alt="VolcanoTech" class="brand-logo" fetchpriority="high">
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="menu">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="solutions.html">Solutions</a></li>
-      <li><a href="atelier-pro.html">AtelierPro</a></li>
-      <li><a href="horaire-pro.html">Horaire Pro</a></li>
-      <li><a href="scpt.html">SCPT</a></li>
-      <li><a href="a_propos.html">À propos</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li class="nav-more">
-        <button type="button" class="nav-more-toggle" aria-expanded="false">Plus</button>
-        <ul class="nav-submenu">
-          <li><a href="projets.html">Projets</a></li>
-          <li><a href="ressources.html" aria-current="page">Ressources</a></li>
-          <li><a href="livres.html">Documents</a></li>
-          <li><a href="tutoriels.html">Guides</a></li>
-        </ul>
-      </li>
-    </ul>
-    <a href="contact.html" class="btn btn-primary nav-cta">Demander une démo</a>
-  </nav>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="cadre entete-ligne">
+    <a class="marque" href="index.html" aria-label="VolcanoTech, accueil"><img src="assets/images/logo-volcanotech.webp" width="420" height="287" alt="VolcanoTech"></a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <div class="menu-groupe">
+        <button type="button" class="menu-ouvrir" aria-expanded="false" aria-controls="menu-logiciels">Logiciels</button>
+        <div class="menu-liste" id="menu-logiciels">
+          <a href="atelier-pro.html"><strong>AtelierPro</strong><span>Ateliers de couture</span></a>
+          <a href="horaire-pro.html"><strong>Horaire Pro</strong><span>Écoles</span></a>
+          <a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a>
+          <a class="menu-tous" href="logiciels.html"><strong>Tous nos logiciels</strong></a>
+        </div>
+      </div>
+      <a href="ressources.html" aria-current="page">Ressources</a>
+      <a href="a_propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="bouton bouton-petit" href="contact.html?sujet=demo">Demander une démo</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section class="page-hero">
-    <div class="container section-heading">
-      <span class="section-kicker">Ressources</span>
-      <h1>Comprendre les solutions digitales qui changent le quotidien.</h1>
-      <p>Des entrées simples pour explorer les sujets importants : gestion, mobile, offline-first et modernisation.</p>
-    </div>
-  </section>
-  <section class="section services-section">
-    <div class="container services-grid">
-      <article class="service-card">
-        <span class="service-icon">01</span>
-        <h3>Offline-first</h3>
-        <p>Pourquoi une application doit rester utile même avec une connexion instable.</p>
-        <a href="solutions.html" class="card-link stretched-link">Explorer</a>
-      </article>
-      <article class="service-card">
-        <span class="service-icon">02</span>
-        <h3>Mobile-first</h3>
-        <p>Comment concevoir des outils adaptés aux usages réels sur téléphone.</p>
-        <a href="atelier-pro.html#captures" class="card-link stretched-link">Voir un exemple</a>
-      </article>
-      <article class="service-card">
-        <span class="service-icon">03</span>
-        <h3>Gestion métier</h3>
-        <p>Comment structurer commandes, clients, paiements et rapports.</p>
-        <a href="contact.html" class="card-link stretched-link">En discuter</a>
-      </article>
-    </div>
-  </section>
+<main id="contenu">
+<section class="page-tete"><div class="cadre"><h1>Ressources</h1><p>Des guides courts pour installer nos logiciels et bien démarrer.</p></div></section>
+<div class="cadre guides">
+  <nav aria-label="Guides"><a href="#installer">Installer sous Windows</a><a href="#verifier">Vérifier un fichier</a><a href="#cahier">Passer du cahier au logiciel</a><a href="#connexion">Travailler avec peu de connexion</a></nav>
+  <div>
+    <article id="installer"><h2>Installer un logiciel VolcanoTech sous Windows</h2>
+      <ol><li>Téléchargez l’installateur depuis la page du logiciel, sur ce site.</li><li>Ouvrez le dossier Téléchargements et double-cliquez sur le fichier.</li><li>Si Windows affiche « Windows a protégé votre ordinateur », choisissez « Informations complémentaires », puis « Exécuter quand même ».</li><li>Suivez l’assistant jusqu’à la fin.</li></ol>
+      <p>Cet avertissement apparaît parce que nos préversions ne sont pas encore signées numériquement. Ne passez outre que si le fichier vient bien de ce site.</p></article>
+    <article id="verifier"><h2>Vérifier un fichier téléchargé</h2>
+      <p>Chaque page de téléchargement donne une empreinte SHA-256. Si celle de votre fichier est identique, il est arrivé complet et sans modification.</p>
+      <ol><li>Ouvrez PowerShell depuis le menu Démarrer.</li><li>Écrivez la commande suivante, avec le nom de votre fichier :<code>Get-FileHash "$HOME\Downloads\nom-du-fichier.exe"</code></li><li>Comparez le résultat avec l’empreinte de la page. Majuscules et minuscules ne comptent pas.</li></ol>
+      <p>Si l’empreinte est différente, supprimez le fichier et téléchargez-le de nouveau.</p></article>
+    <article id="cahier"><h2>Passer du cahier au logiciel</h2>
+      <p>Ne recopiez pas toutes vos archives. Commencez petit, et gardez le cahier quelques semaines en parallèle.</p>
+      <ol><li>Choisissez une seule activité, par exemple les commandes.</li><li>Entrez les nouveaux dossiers et ceux qui ne sont pas encore terminés.</li><li>Désignez une personne qui vérifie chaque soir que le cahier et le logiciel disent la même chose.</li><li>Quand les deux concordent depuis deux semaines, laissez le cahier et passez à l’activité suivante.</li></ol></article>
+    <article id="connexion"><h2>Travailler avec peu de connexion</h2>
+      <ul><li>Lancez les gros téléchargements quand le réseau est calme, tôt le matin ou la nuit.</li><li>Téléchargez une fois, puis copiez l’installateur sur une clé USB pour les autres ordinateurs.</li><li>Après la copie, vérifiez l’empreinte du fichier : une copie interrompue ne s’installe pas correctement.</li><li>Gardez toujours une seconde copie de vos données sur un autre support.</li></ul></article>
+  </div>
+</div>
 </main>
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-section">
-      <a href="index.html" class="footer-logo-link" aria-label="Retour à l'accueil VolcanoTech">
-        <img src="assets/images/volcanotech-logo-optimized.png" alt="VolcanoTech" class="footer-logo" loading="lazy" decoding="async">
-      </a>
-      <p>Solutions numériques modernes pour les entreprises locales.</p>
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <div>
+      <img src="assets/images/logo-volcanotech.webp" width="420" height="287" alt="VolcanoTech" loading="lazy">
+      <p>Logiciels conçus à Lubumbashi, en République démocratique du Congo.</p>
     </div>
-    <div class="footer-section">
-      <h4>Navigation</h4>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li><a href="atelier-pro.html">AtelierPro</a></li>
-        <li><a href="horaire-pro.html">Horaire Pro</a></li>
-        <li><a href="a_propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+    <div>
+      <h2>Logiciels</h2>
+      <ul><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
     </div>
-    <div class="footer-section">
-      <h4>Contact</h4>
-      <p>Email : contact@volcanotech.cd</p>
-      <p>WhatsApp : +243 97 771 29 59</p>
-      <p>Lubumbashi, RDC</p>
+    <div>
+      <h2>VolcanoTech</h2>
+      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h2>Nous joindre</h2>
+      <ul><li><a href="https://wa.me/243977712959" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+243977712959">+243 977 712 959</a></li><li><a href="https://www.facebook.com/1140079832521152/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/in/daniel-ngwej-78195b3a9" target="_blank" rel="noopener">LinkedIn</a></li></ul>
     </div>
   </div>
-  <div class="footer-bottom"><p>© 2026 VolcanoTech. Tous droits réservés.</p></div>
+  <p class="cadre pied-fin">© 2026 VolcanoTech</p>
 </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
