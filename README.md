@@ -16,7 +16,7 @@ Les pages HTML de la racine sont produites par un script. Ne les modifiez pas à
 2. Ajoutez sa page dans `source/pages.mjs`. Le nom du fichier est l’`id` suivi de `.html`.
 3. Placez ses images dans `assets/captures`, au format WebP.
 
-`ton` vaut `pret` (carré vert) ou `essai` (carré orange). `etat` est le texte affiché.
+`ton` vaut `pret` (carré vert), `essai` (carré orange) ou `bientot` (carré vide). `domaine` range le logiciel dans le menu et les listes. `etat` est le texte affiché.
 
 ## Nouvelle version de SCPT ou d’Horaire Pro
 

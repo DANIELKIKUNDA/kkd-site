@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://volcanotech.app/</loc></url>
   <url><loc>https://volcanotech.app/logiciels.html</loc></url>
+  <url><loc>https://volcanotech.app/edusync.html</loc></url>
+  <url><loc>https://volcanotech.app/edunova.html</loc></url>
   <url><loc>https://volcanotech.app/atelier-pro.html</loc></url>
   <url><loc>https://volcanotech.app/horaire-pro.html</loc></url>
   <url><loc>https://volcanotech.app/ressources.html</loc></url>
   <url><loc>https://volcanotech.app/a_propos.html</loc></url>
   <url><loc>https://volcanotech.app/contact.html</loc></url>
+  <url><loc>https://volcanotech.app/confidentialite.html</loc></url>
 </urlset>

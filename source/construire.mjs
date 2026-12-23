@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { pages, redirections } from './pages.mjs';
+import { pages, parDomaine, redirections } from './pages.mjs';
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const racine = join(ici, '..');
@@ -26,7 +26,7 @@ const entete = (page) => {
       <div class="menu-groupe">
         <button type="button" class="menu-ouvrir${dansLogiciels ? ' est-ici' : ''}" aria-expanded="false" aria-controls="menu-logiciels">Logiciels</button>
         <div class="menu-liste" id="menu-logiciels">
-${logiciels.map((l) => `          <a href="${l.id}.html"${courant(page, `${l.id}.html`)}><strong>${l.nom}</strong><span>${l.public}</span></a>`).join('\n')}
+${parDomaine(logiciels).map(([d, liste]) => `          <div><p>${d}</p>${liste.map((l) => `<a href="${l.id}.html"${courant(page, `${l.id}.html`)}><strong>${l.nom}</strong><span>${l.public}</span></a>`).join('')}</div>`).join('\n')}
           <a class="menu-tous" href="logiciels.html"${courant(page, 'logiciels.html')}><strong>Tous nos logiciels</strong></a>
         </div>
       </div>
@@ -51,7 +51,7 @@ const pied = () => `<footer class="pied">
     </div>
     <div>
       <h2>VolcanoTech</h2>
-      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
     </div>
     <div>
       <h2>Nous joindre</h2>
@@ -63,6 +63,14 @@ const pied = () => `<footer class="pied">
 
 // Espace insécable devant ? ! : ; dans le texte, jamais dans les balises.
 const typographie = (html) => html.split(/(<[^>]+>)/).map((t) => (t.startsWith('<') ? t : t.replace(/ ([?!:;])/g, '\u00a0$1'))).join('');
+
+// Fiche de l'entreprise lue par les moteurs de recherche.
+const societe = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'VolcanoTech', url: `${SITE}/`,
+  logo: `${SITE}/assets/images/volcanotech-logo-optimized.png`, telephone: '+243977712959',
+  address: { '@type': 'PostalAddress', addressLocality: 'Lubumbashi', addressCountry: 'CD' },
+  sameAs: ['https://www.facebook.com/1140079832521152/', 'https://www.linkedin.com/in/daniel-ngwej-78195b3a9'],
+};
 
 const outils = { logiciels, WHATSAPP };
 
@@ -89,6 +97,7 @@ ${AVIS}
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  ${p.fichier === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(societe)}</script>` : ''}
 </head>
 <body>
 ${entete(p.fichier)}

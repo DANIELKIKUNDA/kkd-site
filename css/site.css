@@ -62,12 +62,14 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .menu .bouton { margin-left: 12px; }
 .menu-ouvrir::after { width: 7px; height: 7px; margin: -4px 0 0 9px; border: solid; border-width: 0 2px 2px 0; content: ''; transform: rotate(45deg); }
 .menu-groupe { position: relative; }
-.menu-liste { position: absolute; top: calc(100% + 8px); left: 0; display: none; width: 290px; padding: 8px; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--blanc); box-shadow: 0 18px 40px rgb(21 25 29 / 14%); }
+.menu-liste { position: absolute; top: calc(100% + 8px); left: 0; display: none; width: 340px; padding: 12px; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--blanc); box-shadow: 0 18px 40px rgb(21 25 29 / 14%); }
 .menu-groupe.ouvert .menu-liste, html:not(.js) .menu-groupe:focus-within .menu-liste, html:not(.js) .menu-groupe:hover .menu-liste { display: block; }
 .menu-liste a { display: grid; padding: 10px 12px; color: var(--texte); font-size: .95rem; line-height: 1.35; text-decoration: none; }
 .menu-liste a:hover { background: var(--brume); }
 .menu-liste strong { color: var(--basalte); font-size: 1.05rem; }
 .menu-liste a[aria-current] strong { color: var(--braise); }
+.menu-liste p { padding: 8px 12px 4px; font-size: .9rem; }
+.menu-liste div + div { margin-top: 6px; border-top: 1px solid var(--trait); }
 .menu-tous { margin-top: 6px; border-top: 1px solid var(--trait); }
 .menu-bouton { display: none; min-height: 48px; padding: 8px 18px; border: 2px solid var(--basalte); border-radius: var(--rayon); background: none; color: var(--basalte); font: 650 1rem Archivo, 'Segoe UI', sans-serif; }
 
@@ -92,18 +94,8 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .ecrans.avec-telephone { padding: 0 9% 0 0; }
 .telephone { position: absolute; right: 0; bottom: -18px; width: 22%; border: 5px solid var(--basalte); border-radius: 18px; }
 
-/* Horaire dessiné en vrai tableau */
-.vitrine-ligne > *, .choix > *, .deux > * { min-width: 0; }
-.horaire { min-width: 0; border-radius: 6px; background: var(--blanc); box-shadow: 0 0 0 1px rgb(21 25 29 / 12%), 0 24px 50px rgb(21 25 29 / 18%); }
-.horaire-defile { overflow-x: auto; }
-.horaire table { width: 100%; min-width: 600px; border-collapse: collapse; color: var(--basalte); font-size: .98rem; }
-.horaire th, .horaire td { padding: 17px 12px; border: 1px solid var(--trait); text-align: left; }
-.horaire thead th { background: var(--basalte); color: var(--blanc); }
-.horaire tbody th { font-weight: 550; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bloc-a { background: #ffe0d3; } .bloc-b { background: #dbe8f5; } .bloc-c { background: #dff0e4; }
-.horaire figcaption { padding: 10px 14px; font-size: .9rem; }
-
 /* Parties */
+.vitrine-ligne > *, .choix > *, .deux > *, .produit-duo > * { min-width: 0; }
 .partie { padding: var(--pas) 0; }
 .partie-claire { background: var(--brume); }
 .partie-serree { padding-top: 0; }
@@ -113,16 +105,18 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .tete-partie { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
 .intro { margin-top: 14px; }
 
-.registre { margin-top: 36px; border-top: 2px solid var(--basalte); }
-.registre a { display: grid; grid-template-columns: 1.1fr 2fr 1.1fr 190px; align-items: center; gap: 12px 32px; padding: 26px 0; border-bottom: 1px solid var(--trait); text-decoration: none; }
-.registre h3 { font-size: 1.6rem; font-stretch: 115%; }
-.registre a:hover h3 { color: var(--braise); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.registre-groupe { margin-top: 44px; }
+.registre-groupe > h3 { padding-bottom: 14px; border-bottom: 2px solid var(--basalte); font-weight: 600; }
+.registre a { display: grid; grid-template-columns: 1.05fr 2fr 1fr 200px; align-items: center; gap: 12px 32px; padding: 26px 0; border-bottom: 1px solid var(--trait); text-decoration: none; }
+.registre strong { color: var(--basalte); font-size: 1.6rem; font-stretch: 115%; font-weight: 700; line-height: 1.25; }
+.registre a:hover strong { color: var(--braise); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .registre-public { font-size: .98rem; }
 .partie-claire .registre a { border-color: #bfc8cf; }
 
 .etat { display: inline-flex; align-items: center; gap: 10px; color: var(--basalte); font-size: .98rem; font-weight: 600; }
 .etat::before { flex: none; width: 11px; height: 11px; background: #1d7a4c; content: ''; }
 .etat-essai::before { background: var(--lave); }
+.etat-bientot::before { border: 2px solid var(--basalte); background: none; }
 
 .raisons > div { padding: 22px 0; border-top: 1px solid #bfc8cf; }
 .raisons > div:first-child { padding-top: 0; border: 0; }
@@ -137,6 +131,28 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .etapes p { margin-top: 4px; }
 .bande .etapes { margin-top: 32px; }
 
+/* Une journée d'école : une grande image, deux plus petites */
+.journee { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px 44px; margin-top: 44px; }
+.journee a { text-decoration: none; }
+.journee a:first-child { grid-row: span 2; }
+.journee img { width: 100%; border: 1px solid var(--trait); }
+.journee a:not(:first-child) img { aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top; }
+.journee h3 { margin: 18px 0 4px; font-size: 1.25rem; }
+.journee a:first-child h3 { font-size: 1.7rem; font-stretch: 115%; }
+.journee a:hover h3 { color: var(--braise); text-decoration: underline; text-underline-offset: 5px; }
+
+.partie-encre { background: var(--basalte); color: #d2d8dd; }
+.partie-encre h2, .partie-encre h3 { color: var(--blanc); }
+.partie-encre .etapes li::before { color: var(--lave); }
+.partie-encre .etapes li::after { background: #49525b; }
+.raisons-duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.raisons-duo > div:nth-child(2) { padding-top: 0; border: 0; }
+.texte { display: grid; gap: 22px; font-size: 1.1rem; }
+
+.marque-produit { display: grid; place-items: center; background: var(--blanc); }
+.marque-produit img { width: min(460px, 100%); }
+.choix-vue .marque-produit { width: 74%; margin-left: auto; }
+
 /* Pages intérieures */
 .page-tete { padding: clamp(48px, 7vw, 96px) 0 clamp(36px, 5vw, 64px); }
 .page-tete h1 { max-width: 17ch; }
@@ -148,12 +164,17 @@ h3 { color: var(--basalte); font-size: 1.2rem; font-weight: 700; line-height: 1.
 .produit-texte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 24px 48px; margin-bottom: 48px; color: var(--basalte); }
 .produit-texte h1 { grid-row: span 2; }
 .chapeau { font-size: 1.25rem; font-weight: 550; line-height: 1.45; }
-.produit-tete .ecrans, .produit-tete .horaire { width: min(980px, 100%); margin-inline: auto; }
+.produit-tete .ecrans { width: min(980px, 100%); margin-inline: auto; }
 .produit-tete .ecrans { margin-bottom: 24px; }
 
+.produit-simple { background: var(--lave); padding-bottom: 0; }
+.produit-duo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 48px; padding-bottom: clamp(44px, 6vw, 80px); }
+.produit-colonne { display: grid; justify-items: start; gap: 26px; color: var(--basalte); }
+.produit-simple .etat { font-size: 1.05rem; }
+
 .vitrine-ligne { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 40px clamp(36px, 6vw, 88px); padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid var(--trait); }
+.vitrine-image .marque-produit { background: none; mix-blend-mode: multiply; }
 .vitrine-image { padding: 32px 28px; background: var(--brume); }
-.vitrine-image .horaire { box-shadow: 0 0 0 1px var(--trait); }
 .vitrine-ligne h2 { margin-bottom: 10px; }
 .vitrine-ligne p { margin: 18px 0; }
 .vitrine-ligne .bouton { margin-top: 26px; }
@@ -221,10 +242,11 @@ code { display: block; margin: 10px 0; padding: 12px 14px; background: var(--bru
 
 @media (max-width: 1040px) {
   .choix { grid-template-columns: 1fr; }
-  .choix-liste { grid-template-columns: repeat(3, 1fr); margin-top: 0; border: 0; gap: 12px; }
-  .choix-liste button { padding: 14px 0 0; border: 0; border-top: 4px solid var(--trait); font-size: 1.05rem; }
+  .choix-liste { grid-template-columns: repeat(5, 1fr); margin-top: 0; border: 0; gap: 12px; }
+  .choix-liste button { align-self: stretch; padding: 14px 0 0; border: 0; border-top: 4px solid var(--trait); font-size: 1rem; vertical-align: top; display: flex; align-items: flex-start; }
   .choix-liste button[aria-pressed='true'] { padding-left: 0; border-color: var(--lave); box-shadow: none; }
   .choix-scene { padding-left: 6%; }
+  .choix-texte { grid-template-columns: auto minmax(0, 1fr) auto; }
   .choix-scene::before { inset: 0 -50vw 0 -24px; }
   .choix-vue { min-height: 0; }
   .registre a { grid-template-columns: 1fr 1.6fr; }
@@ -240,7 +262,7 @@ code { display: block; margin: 10px 0; padding: 12px 14px; background: var(--bru
   .menu .bouton { margin: 20px 0 0; }
   html:not(.js) .menu-bouton { display: none; }
   html:not(.js) .menu { position: static; display: flex; flex-wrap: wrap; padding: 0; box-shadow: none; }
-  .deux, .ouverture-tete, .produit-texte, .vitrine-ligne { grid-template-columns: 1fr; }
+  .deux, .ouverture-tete, .produit-texte, .vitrine-ligne, .produit-duo { grid-template-columns: 1fr; }
   .galerie-trois { grid-template-columns: repeat(2, 1fr); }
   .pied-grille { grid-template-columns: 1fr 1fr; }
   .guides { grid-template-columns: 1fr; }
@@ -260,13 +282,17 @@ code { display: block; margin: 10px 0; padding: 12px 14px; background: var(--bru
   .choix-scene::before { inset: 0 -20px; clip-path: polygon(0 0, 100% 34px, 100% 100%, 0 100%); }
   .choix-texte { grid-template-columns: 1fr; gap: 12px; margin-left: 0; }
   .registre a { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
-  .roles { grid-template-columns: 1fr; gap: 36px; }
+  .roles, .journee, .raisons-duo { grid-template-columns: 1fr; gap: 36px; }
+  .raisons-duo { gap: 0; }
+  .raisons-duo > div:nth-child(2) { padding-top: 22px; border-top: 1px solid #bfc8cf; }
+  .journee a:first-child h3 { font-size: 1.35rem; }
+  .choix-vue .marque-produit { width: 100%; }
+  .choix-liste button { display: block; }
   .galerie, .galerie-trois { grid-template-columns: 1fr; gap: 32px; }
   .vitrine-image { margin-inline: -20px; padding: 24px 20px; }
   .actions .bouton, .fiche .bouton { width: 100%; }
   .actions { width: 100%; }
   .telephone { width: 26%; border-width: 3px; border-radius: 12px; }
-  .horaire th, .horaire td { padding: 11px 9px; font-size: .9rem; }
   .pied-grille { gap: 32px 20px; }
   .pied-grille > div:first-child { grid-column: 1 / -1; }
 }

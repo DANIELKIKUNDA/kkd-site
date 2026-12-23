@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Horaire Pro, horaires scolaires | VolcanoTech</title>
-  <meta name="description" content="Horaire Pro Studio aide les écoles à préparer les attributions, placer les cours et contrôler les contraintes de l’horaire, sous Windows.">
+  <meta name="description" content="Horaire Pro construit et contrôle l’horaire de l’école sous Windows, puis le montre aux enseignants sur un portail en ligne.">
   <link rel="canonical" href="https://volcanotech.app/horaire-pro.html">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CD">
   <meta property="og:title" content="Horaire Pro, horaires scolaires | VolcanoTech">
-  <meta property="og:description" content="Horaire Pro Studio aide les écoles à préparer les attributions, placer les cours et contrôler les contraintes de l’horaire, sous Windows.">
+  <meta property="og:description" content="Horaire Pro construit et contrôle l’horaire de l’école sous Windows, puis le montre aux enseignants sur un portail en ligne.">
   <meta property="og:url" content="https://volcanotech.app/horaire-pro.html">
   <meta property="og:image" content="https://volcanotech.app/assets/images/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -31,9 +32,8 @@
       <div class="menu-groupe">
         <button type="button" class="menu-ouvrir est-ici" aria-expanded="false" aria-controls="menu-logiciels">Logiciels</button>
         <div class="menu-liste" id="menu-logiciels">
-          <a href="atelier-pro.html"><strong>AtelierPro</strong><span>Ateliers de couture</span></a>
-          <a href="horaire-pro.html" aria-current="page"><strong>Horaire Pro</strong><span>Écoles</span></a>
-          <a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a>
+          <div><p>Écoles et université</p><a href="edusync.html"><strong>EduSync</strong><span>Écoles maternelles, primaires et secondaires</span></a><a href="horaire-pro.html" aria-current="page"><strong>Horaire Pro</strong><span>Préfets et directions d’école</span></a><a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a><a href="edunova.html"><strong>EduNova</strong><span>Étudiants et universités</span></a></div>
+          <div><p>Ateliers et commerces</p><a href="atelier-pro.html"><strong>AtelierPro</strong><span>Ateliers de couture</span></a></div>
           <a class="menu-tous" href="logiciels.html"><strong>Tous nos logiciels</strong></a>
         </div>
       </div>
@@ -48,15 +48,22 @@
 <section class="produit-tete"><div class="cadre">
   <div class="produit-texte"><h1>Horaire Pro</h1><p class="chapeau">Construisez l’horaire de l’école et trouvez les conflits avant que les enseignants ne les trouvent.</p>
   <div class="actions"><a class="bouton bouton-encre" href="#telecharger">Télécharger pour Windows</a><a class="bouton bouton-ligne" href="https://horairepro.de/" target="_blank" rel="noopener">Ouvrir le portail en ligne</a></div></div>
-  <figure class="horaire"><div class="horaire-defile" tabindex="0" role="region" aria-label="Exemple d’horaire de classe"><table>
-<thead><tr><th scope="col">Heure</th><th scope="col">Lundi</th><th scope="col">Mardi</th><th scope="col">Mercredi</th><th scope="col">Jeudi</th><th scope="col">Vendredi</th></tr></thead>
-<tbody><tr><th scope="row">7 h 30</th><td class="bloc-a">Algèbre</td><td>Français</td><td class="bloc-c">Physique</td><td class="bloc-a">Algèbre</td><td>Anglais</td></tr><tr><th scope="row">8 h 20</th><td class="bloc-a">Algèbre</td><td>Chimie</td><td class="bloc-c">Physique</td><td>Géographie</td><td>Français</td></tr><tr><th scope="row">9 h 10</th><td>Français</td><td>Histoire</td><td>Anglais</td><td>Chimie</td><td>Biologie</td></tr><tr><th scope="row">10 h 20</th><td>Biologie</td><td class="bloc-b">Électricité</td><td>Géographie</td><td class="bloc-b">Électricité</td><td>Histoire</td></tr><tr><th scope="row">11 h 10</th><td>Anglais</td><td class="bloc-b">Électricité</td><td class="bloc-a">Algèbre</td><td class="bloc-b">Électricité</td><td>Éducation civique</td></tr></tbody>
-</table></div><figcaption>Exemple d’horaire de classe</figcaption></figure>
+  <div class="ecrans avec-telephone"><img src="assets/captures/horaire-classes.webp" width="1440" height="960" alt="Horaire Pro : la semaine complète d’une classe de démonstration" fetchpriority="high"><img class="telephone" src="assets/captures/horaire-mobile.webp" width="520" height="1125" alt="Le même logiciel sur téléphone"></div>
 </div></section>
 
 <section class="partie"><div class="cadre deux">
-  <div><h2>Des données à l’horaire contrôlé</h2><p>Horaire Pro Studio travaille sur l’ordinateur de l’école. Le portail en ligne sert ensuite à consulter l’horaire, avec un compte fourni par l’établissement.</p></div>
+  <div><h2>Des données à l’horaire contrôlé</h2><p>Horaire Pro Studio est le moteur : il travaille sur l’ordinateur de l’école, même sans Internet. Le portail en ligne montre ensuite l’horaire publié à ceux qui ont un compte.</p></div>
   <ol class="etapes"><li><h3>Préparer les données</h3><p>Classes, enseignants, cours, volumes horaires et disponibilités.</p></li><li><h3>Respecter les contraintes</h3><p>Cours en bloc, regroupements et limites de placement.</p></li><li><h3>Contrôler le résultat</h3><p>Les conflits détectés s’examinent avant la diffusion.</p></li></ol>
+</div></section>
+<section class="partie partie-claire" id="portail"><div class="cadre">
+  <div class="tete-partie"><h2>Le portail en ligne</h2><a class="lien" href="https://horairepro.de/" target="_blank" rel="noopener">Ouvrir horairepro.de</a></div>
+  <p class="intro">Une fois l’horaire publié, la direction et les enseignants le consultent depuis leur téléphone ou leur ordinateur. Écrans d’une école de démonstration.</p>
+  <div class="galerie ">
+<figure><a href="assets/captures/horaire-dashboard.webp" data-agrandir><img src="assets/captures/horaire-dashboard.webp" width="1440" height="960" alt="Horaire Pro, Tableau de bord" loading="lazy"></a><figcaption><strong>Tableau de bord</strong> Le cours en ce moment, les classes et les locaux</figcaption></figure>
+<figure><a href="assets/captures/horaire-classes.webp" data-agrandir><img src="assets/captures/horaire-classes.webp" width="1440" height="960" alt="Horaire Pro, Horaire d’une classe" loading="lazy"></a><figcaption><strong>Horaire d’une classe</strong> La semaine complète, récréations comprises</figcaption></figure>
+<figure><a href="assets/captures/horaire-teachers.webp" data-agrandir><img src="assets/captures/horaire-teachers.webp" width="1440" height="960" alt="Horaire Pro, Horaire d’un enseignant" loading="lazy"></a><figcaption><strong>Horaire d’un enseignant</strong> Sa charge et ses heures libres</figcaption></figure>
+<figure><a href="assets/captures/horaire-changes.webp" data-agrandir><img src="assets/captures/horaire-changes.webp" width="1440" height="960" alt="Horaire Pro, Changements" loading="lazy"></a><figcaption><strong>Changements</strong> Déplacer une séance après vérification des collisions</figcaption></figure>
+</div>
 </div></section>
 
 <section class="bande" id="telecharger"><div class="cadre deux">
@@ -84,11 +91,11 @@
     </div>
     <div>
       <h2>Logiciels</h2>
-      <ul><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
+      <ul><li><a href="edusync.html">EduSync</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="edunova.html">EduNova</a></li><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
     </div>
     <div>
       <h2>VolcanoTech</h2>
-      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
     </div>
     <div>
       <h2>Nous joindre</h2>

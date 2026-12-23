@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VolcanoTech | Logiciels pour ateliers, écoles et enseignants</title>
-  <meta name="description" content="VolcanoTech conçoit à Lubumbashi des logiciels pour les ateliers de couture, les écoles et les enseignants : AtelierPro, Horaire Pro et SCPT.">
+  <title>VolcanoTech | Logiciels pour écoles, universités et ateliers</title>
+  <meta name="description" content="VolcanoTech conçoit à Lubumbashi des logiciels pour les écoles, les universités et les ateliers : EduSync, Horaire Pro, SCPT, EduNova et AtelierPro.">
   <link rel="canonical" href="https://volcanotech.app/">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CD">
-  <meta property="og:title" content="VolcanoTech | Logiciels pour ateliers, écoles et enseignants">
-  <meta property="og:description" content="VolcanoTech conçoit à Lubumbashi des logiciels pour les ateliers de couture, les écoles et les enseignants : AtelierPro, Horaire Pro et SCPT.">
+  <meta property="og:title" content="VolcanoTech | Logiciels pour écoles, universités et ateliers">
+  <meta property="og:description" content="VolcanoTech conçoit à Lubumbashi des logiciels pour les écoles, les universités et les ateliers : EduSync, Horaire Pro, SCPT, EduNova et AtelierPro.">
   <meta property="og:url" content="https://volcanotech.app/">
   <meta property="og:image" content="https://volcanotech.app/assets/images/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VolcanoTech","url":"https://volcanotech.app/","logo":"https://volcanotech.app/assets/images/volcanotech-logo-optimized.png","telephone":"+243977712959","address":{"@type":"PostalAddress","addressLocality":"Lubumbashi","addressCountry":"CD"},"sameAs":["https://www.facebook.com/1140079832521152/","https://www.linkedin.com/in/daniel-ngwej-78195b3a9"]}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -31,9 +32,8 @@
       <div class="menu-groupe">
         <button type="button" class="menu-ouvrir" aria-expanded="false" aria-controls="menu-logiciels">Logiciels</button>
         <div class="menu-liste" id="menu-logiciels">
-          <a href="atelier-pro.html"><strong>AtelierPro</strong><span>Ateliers de couture</span></a>
-          <a href="horaire-pro.html"><strong>Horaire Pro</strong><span>Écoles</span></a>
-          <a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a>
+          <div><p>Écoles et université</p><a href="edusync.html"><strong>EduSync</strong><span>Écoles maternelles, primaires et secondaires</span></a><a href="horaire-pro.html"><strong>Horaire Pro</strong><span>Préfets et directions d’école</span></a><a href="scpt.html"><strong>SCPT</strong><span>Enseignants</span></a><a href="edunova.html"><strong>EduNova</strong><span>Étudiants et universités</span></a></div>
+          <div><p>Ateliers et commerces</p><a href="atelier-pro.html"><strong>AtelierPro</strong><span>Ateliers de couture</span></a></div>
           <a class="menu-tous" href="logiciels.html"><strong>Tous nos logiciels</strong></a>
         </div>
       </div>
@@ -48,29 +48,36 @@
 <section class="ouverture">
   <div class="cadre ouverture-tete">
     <h1>Des logiciels qui connaissent votre métier.</h1>
-    <div><p>VolcanoTech conçoit à Lubumbashi des outils pour les ateliers, les écoles et les enseignants. Choisissez votre situation pour voir le vôtre.</p></div>
+    <div><p>VolcanoTech conçoit à Lubumbashi des outils pour les écoles, les universités et les ateliers. Choisissez votre situation pour voir le vôtre.</p></div>
   </div>
   <div class="cadre choix" data-choix>
     <div class="choix-liste">
-      <button type="button" id="choix-atelier-pro" aria-controls="vue-atelier-pro" aria-pressed="true">Je dirige un atelier de couture</button>
-      <button type="button" id="choix-horaire-pro" aria-controls="vue-horaire-pro" aria-pressed="false">Je prépare l’horaire d’une école</button>
-      <button type="button" id="choix-scpt" aria-controls="vue-scpt" aria-pressed="false">Je veux mettre mes cours en vidéo</button>
+      <button type="button" id="choix-edusync" aria-controls="vue-edusync" aria-pressed="true">Je gère une école</button>
+      <button type="button" id="choix-horaire-pro" aria-controls="vue-horaire-pro" aria-pressed="false">Je prépare l’horaire</button>
+      <button type="button" id="choix-scpt" aria-controls="vue-scpt" aria-pressed="false">J’enseigne</button>
+      <button type="button" id="choix-edunova" aria-controls="vue-edunova" aria-pressed="false">J’étudie à l’université</button>
+      <button type="button" id="choix-atelier-pro" aria-controls="vue-atelier-pro" aria-pressed="false">Je dirige un atelier de couture</button>
     </div>
     <div class="choix-scene">
-      <article class="choix-vue" id="vue-atelier-pro">
-        <div class="ecrans avec-telephone"><img src="assets/captures/desktop-02-dashboard-caissier.webp" width="1440" height="960" alt="AtelierPro : la caisse du jour avec les montants en francs congolais" fetchpriority="high"><img class="telephone" src="assets/captures/mobile-05-commandes.webp" width="520" height="1125" alt="Le même logiciel sur téléphone"></div>
-        <div class="choix-texte"><h2>AtelierPro</h2><p>Commandes, retouches, mesures, caisse et stock dans une seule application.</p><a class="bouton bouton-encre" href="atelier-pro.html">Découvrir AtelierPro</a></div>
+      <article class="choix-vue" id="vue-edusync">
+        <div class="ecrans avec-telephone"><img src="assets/captures/edusync-accueil.webp" width="1440" height="900" alt="EduSync : tableau de bord d’une école de démonstration" fetchpriority="high"><img class="telephone" src="assets/captures/edusync-mobile.webp" width="390" height="844" alt="Le même logiciel sur téléphone"></div>
+        <div class="choix-texte"><h2>EduSync</h2><p>Inscriptions, frais, caisse, personnel, cotes et bulletins de l’école, même sans connexion.</p><a class="bouton bouton-encre" href="edusync.html">Découvrir EduSync</a></div>
       </article>
       <article class="choix-vue" id="vue-horaire-pro" hidden>
-        <figure class="horaire"><div class="horaire-defile" tabindex="0" role="region" aria-label="Exemple d’horaire de classe"><table>
-<thead><tr><th scope="col">Heure</th><th scope="col">Lundi</th><th scope="col">Mardi</th><th scope="col">Mercredi</th><th scope="col">Jeudi</th><th scope="col">Vendredi</th></tr></thead>
-<tbody><tr><th scope="row">7 h 30</th><td class="bloc-a">Algèbre</td><td>Français</td><td class="bloc-c">Physique</td><td class="bloc-a">Algèbre</td><td>Anglais</td></tr><tr><th scope="row">8 h 20</th><td class="bloc-a">Algèbre</td><td>Chimie</td><td class="bloc-c">Physique</td><td>Géographie</td><td>Français</td></tr><tr><th scope="row">9 h 10</th><td>Français</td><td>Histoire</td><td>Anglais</td><td>Chimie</td><td>Biologie</td></tr><tr><th scope="row">10 h 20</th><td>Biologie</td><td class="bloc-b">Électricité</td><td>Géographie</td><td class="bloc-b">Électricité</td><td>Histoire</td></tr><tr><th scope="row">11 h 10</th><td>Anglais</td><td class="bloc-b">Électricité</td><td class="bloc-a">Algèbre</td><td class="bloc-b">Électricité</td><td>Éducation civique</td></tr></tbody>
-</table></div><figcaption>Exemple d’horaire de classe</figcaption></figure>
-        <div class="choix-texte"><h2>Horaire Pro</h2><p>Attributions, contraintes et horaires des classes, contrôlés avant d’être diffusés.</p><a class="bouton bouton-encre" href="horaire-pro.html">Découvrir Horaire Pro</a></div>
+        <div class="ecrans avec-telephone"><img src="assets/captures/horaire-classes.webp" width="1440" height="960" alt="Horaire Pro : la semaine complète d’une classe de démonstration" loading="lazy"><img class="telephone" src="assets/captures/horaire-mobile.webp" width="520" height="1125" alt="Le même logiciel sur téléphone" loading="lazy"></div>
+        <div class="choix-texte"><h2>Horaire Pro</h2><p>L’horaire se construit sur l’ordinateur, puis chacun consulte ses cours en ligne.</p><a class="bouton bouton-encre" href="horaire-pro.html">Découvrir Horaire Pro</a></div>
       </article>
       <article class="choix-vue" id="vue-scpt" hidden>
         <div class="ecrans"><img src="assets/captures/scpt-quadratique.webp" width="1080" height="574" alt="SCPT : résolution animée d’une équation du second degré" loading="lazy"></div>
         <div class="choix-texte"><h2>SCPT</h2><p>Le chapitre écrit devient une vidéo expliquée, avec schémas, voix et sous-titres.</p><a class="bouton bouton-encre" href="scpt.html">Découvrir SCPT</a></div>
+      </article>
+      <article class="choix-vue" id="vue-edunova" hidden>
+        <div class="marque-produit"><img src="assets/images/edunova.webp" width="760" height="760" alt="Logo EduNova" loading="lazy"></div>
+        <div class="choix-texte"><h2>EduNova</h2><p>Cours, révisions, planning et travaux pratiques de l’étudiant réunis dans une application.</p><a class="bouton bouton-encre" href="edunova.html">Découvrir EduNova</a></div>
+      </article>
+      <article class="choix-vue" id="vue-atelier-pro" hidden>
+        <div class="ecrans avec-telephone"><img src="assets/captures/desktop-02-dashboard-caissier.webp" width="1440" height="960" alt="AtelierPro : la caisse du jour avec les montants en francs congolais" loading="lazy"><img class="telephone" src="assets/captures/mobile-05-commandes.webp" width="520" height="1125" alt="Le même logiciel sur téléphone" loading="lazy"></div>
+        <div class="choix-texte"><h2>AtelierPro</h2><p>Commandes, retouches, mesures, caisse et stock dans une seule application.</p><a class="bouton bouton-encre" href="atelier-pro.html">Découvrir AtelierPro</a></div>
       </article>
     </div>
   </div>
@@ -78,23 +85,36 @@
 
 <section class="partie"><div class="cadre">
   <div class="tete-partie"><h2>Nos logiciels</h2><a class="lien" href="logiciels.html">Tout voir en détail</a></div>
-  <ul class="registre">
-    <li><a href="atelier-pro.html"><h3>AtelierPro</h3><p>Commandes, retouches, mesures, caisse et stock dans une seule application.</p><span class="registre-public">Ateliers de couture<br>Téléphone et ordinateur</span><span class="etat etat-pret">Sur démonstration</span></a></li>
-    <li><a href="horaire-pro.html"><h3>Horaire Pro</h3><p>Attributions, contraintes et horaires des classes, contrôlés avant d’être diffusés.</p><span class="registre-public">Écoles<br>Ordinateur Windows</span><span class="etat etat-essai">Préversion à télécharger</span></a></li>
-    <li><a href="scpt.html"><h3>SCPT</h3><p>Le chapitre écrit devient une vidéo expliquée, avec schémas, voix et sous-titres.</p><span class="registre-public">Enseignants<br>Ordinateur Windows</span><span class="etat etat-essai">Version d’essai</span></a></li>
-  </ul>
+  <div class="registre-groupe"><h3>Écoles et université</h3><ul class="registre">
+<li><a href="edusync.html"><strong>EduSync</strong><p>Inscriptions, frais, caisse, personnel, cotes et bulletins de l’école, même sans connexion.</p><span class="registre-public">Ordinateur et téléphone</span><span class="etat etat-pret">En service</span></a></li>
+<li><a href="horaire-pro.html"><strong>Horaire Pro</strong><p>L’horaire se construit sur l’ordinateur, puis chacun consulte ses cours en ligne.</p><span class="registre-public">Windows et portail en ligne</span><span class="etat etat-essai">Préversion à télécharger</span></a></li>
+<li><a href="scpt.html"><strong>SCPT</strong><p>Le chapitre écrit devient une vidéo expliquée, avec schémas, voix et sous-titres.</p><span class="registre-public">Ordinateur Windows</span><span class="etat etat-essai">Version d’essai</span></a></li>
+<li><a href="edunova.html"><strong>EduNova</strong><p>Cours, révisions, planning et travaux pratiques de l’étudiant réunis dans une application.</p><span class="registre-public">Téléphone d’abord</span><span class="etat etat-bientot">Bientôt disponible</span></a></li>
+</ul></div>
+<div class="registre-groupe"><h3>Ateliers et commerces</h3><ul class="registre">
+<li><a href="atelier-pro.html"><strong>AtelierPro</strong><p>Commandes, retouches, mesures, caisse et stock dans une seule application.</p><span class="registre-public">Téléphone et ordinateur</span><span class="etat etat-pret">Sur démonstration</span></a></li>
+</ul></div>
 </div></section>
 
 <section class="partie partie-claire"><div class="cadre deux">
   <div><h2>Pensés pour les conditions d’ici</h2><p>Un outil n’est utile que s’il fonctionne le jour où la connexion tombe et quand l’équipe n’a qu’un téléphone.</p></div>
   <dl class="raisons">
-    <div><dt>Connexion faible</dt><dd>Horaire Pro et SCPT s’installent sur l’ordinateur et y font leur travail. AtelierPro est prévu pour les connexions instables.</dd></div>
-    <div><dt>Téléphone d’abord</dt><dd>À l’atelier, le propriétaire, le caissier et le couturier travaillent depuis leur téléphone.</dd></div>
+    <div><dt>Connexion faible</dt><dd>La caisse d’EduSync encaisse sans réseau et se synchronise au retour. Horaire Pro Studio et SCPT travaillent sur l’ordinateur.</dd></div>
+    <div><dt>Chacun son téléphone</dt><dd>L’enseignant, le caissier, le couturier ou l’étudiant travaillent depuis l’appareil qu’ils ont déjà.</dd></div>
     <div><dt>Francs congolais, français, école congolaise</dt><dd>Les montants, les mots et les exemples sont ceux que vos équipes emploient déjà.</dd></div>
   </dl>
 </div></section>
 
-<section class="partie"><div class="cadre deux">
+<section class="partie"><div class="cadre">
+  <div class="tete-partie"><h2>Une journée d’école, du bureau à la classe</h2></div>
+  <div class="journee">
+    <a href="edusync.html"><img src="assets/captures/edusync-effectifs.webp" width="1440" height="900" alt="EduSync, effectifs de l’école" loading="lazy"><h3>Le caissier inscrit et encaisse</h3><p>EduSync tient les élèves, les frais et la caisse.</p></a>
+    <a href="horaire-pro.html"><img src="assets/captures/horaire-teachers.webp" width="1440" height="960" alt="Horaire Pro, semaine d’un enseignant" loading="lazy"><h3>Le préfet organise la semaine</h3><p>Horaire Pro donne à chacun ses cours, sans conflit caché.</p></a>
+    <a href="scpt.html"><img src="assets/captures/scpt-cellule.webp" width="1080" height="574" alt="SCPT, leçon de biologie" loading="lazy"><h3>L’enseignant prépare sa leçon</h3><p>SCPT en fait une vidéo que l’élève peut revoir.</p></a>
+  </div>
+</div></section>
+
+<section class="partie partie-claire"><div class="cadre deux">
   <div><h2>Il vous faut un autre outil ?</h2><p>Nous construisons aussi des applications de gestion, des applications mobiles et des sites web sur mesure. Voici comment un projet se passe.</p><a class="bouton" href="contact.html?sujet=projet">Parler de mon projet</a></div>
   <ol class="etapes"><li><h3>Comprendre</h3><p>Nous regardons comment vous travaillez aujourd’hui et ce qui vous fait perdre du temps.</p></li><li><h3>Dessiner</h3><p>Vous voyez les écrans avant que le logiciel soit construit.</p></li><li><h3>Construire</h3><p>Une première partie utilisable, puis les suivantes.</p></li><li><h3>Accompagner</h3><p>Nous formons l’équipe et corrigeons avec elle.</p></li></ol>
 </div></section>
@@ -112,11 +132,11 @@
     </div>
     <div>
       <h2>Logiciels</h2>
-      <ul><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
+      <ul><li><a href="edusync.html">EduSync</a></li><li><a href="horaire-pro.html">Horaire Pro</a></li><li><a href="scpt.html">SCPT</a></li><li><a href="edunova.html">EduNova</a></li><li><a href="atelier-pro.html">AtelierPro</a></li><li><a href="logiciels.html">Tous nos logiciels</a></li></ul>
     </div>
     <div>
       <h2>VolcanoTech</h2>
-      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="a_propos.html">À propos</a></li><li><a href="ressources.html">Ressources</a></li><li><a href="contact.html">Contact</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
     </div>
     <div>
       <h2>Nous joindre</h2>
