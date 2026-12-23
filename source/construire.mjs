@@ -55,7 +55,7 @@ const pied = () => `<footer class="pied">
     </div>
     <div>
       <h2>Nous joindre</h2>
-      <ul><li><a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+243977712959">+243 977 712 959</a></li><li><a href="https://www.facebook.com/1140079832521152/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/in/daniel-ngwej-78195b3a9" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+      <ul><li><a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+243977712959">+243 977 712 959</a></li><li><a href="mailto:contact@volcanotech.app">contact@volcanotech.app</a></li><li><a href="https://www.facebook.com/1140079832521152/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/in/daniel-ngwej-78195b3a9" target="_blank" rel="noopener">LinkedIn</a></li></ul>
     </div>
   </div>
   <p class="cadre pied-fin">© 2026 VolcanoTech</p>
@@ -67,7 +67,7 @@ const typographie = (html) => html.split(/(<[^>]+>)/).map((t) => (t.startsWith('
 // Fiche de l'entreprise lue par les moteurs de recherche.
 const societe = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'VolcanoTech', url: `${SITE}/`,
-  logo: `${SITE}/assets/images/volcanotech-logo-optimized.png`, telephone: '+243977712959',
+  logo: `${SITE}/assets/images/volcanotech-logo-optimized.png`, telephone: '+243977712959', email: 'contact@volcanotech.app',
   address: { '@type': 'PostalAddress', addressLocality: 'Lubumbashi', addressCountry: 'CD' },
   sameAs: ['https://www.facebook.com/1140079832521152/', 'https://www.linkedin.com/in/daniel-ngwej-78195b3a9'],
 };
@@ -110,7 +110,7 @@ ${pied()}
 </html>
 `;
   // La page d'erreur est servie à n'importe quelle adresse : ses liens partent de la racine.
-  writeFileSync(join(racine, p.fichier), p.fichier === '404.html' ? html.replace(/(href|src)="(?!https?:|tel:|#|\/)/g, '$1="/') : html);
+  writeFileSync(join(racine, p.fichier), p.fichier === '404.html' ? html.replace(/(href|src)="(?!https?:|tel:|mailto:|#|\/)/g, '$1="/') : html);
 }
 
 for (const [ancienne, nouvelle] of Object.entries(redirections)) {

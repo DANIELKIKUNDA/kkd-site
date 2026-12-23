@@ -427,7 +427,7 @@ ${appel('Parlons de votre activité.', 'Expliquez-nous ce qui vous prend trop de
   {
     fichier: 'contact.html',
     titre: 'Contact | VolcanoTech',
-    description: 'Contactez VolcanoTech à Lubumbashi par WhatsApp ou par téléphone pour une démonstration, une question ou un projet.',
+    description: 'Contactez VolcanoTech à Lubumbashi par WhatsApp, par téléphone ou par e-mail pour une démonstration, une question ou un projet.',
     contenu: `
 <section class="page-tete"><div class="cadre"><h1>Contact</h1><p>Le plus simple est WhatsApp. Préparez votre message ici, il s’ouvrira prêt à envoyer.</p></div></section>
 <section class="partie partie-serree"><div class="cadre deux">
@@ -450,6 +450,7 @@ ${logiciels.map((l) => `      <option value="${l.id}">${l.nom}</option>`).join('
   <dl class="details details-grands">
     <div><dt>WhatsApp</dt><dd><a class="lien" href="${WHATSAPP}" target="_blank" rel="noopener">+243 977 712 959</a></dd></div>
     <div><dt>Téléphone</dt><dd><a class="lien" href="tel:+243977712959">+243 977 712 959</a></dd></div>
+    <div><dt>E-mail</dt><dd><a class="lien" href="mailto:contact@volcanotech.app">contact@volcanotech.app</a></dd></div>
     <div><dt>Ville</dt><dd>Lubumbashi, République démocratique du Congo</dd></div>
     <div><dt>Réseaux</dt><dd><a class="lien" href="https://www.facebook.com/1140079832521152/" target="_blank" rel="noopener">Facebook</a><br><a class="lien" href="https://www.linkedin.com/in/daniel-ngwej-78195b3a9" target="_blank" rel="noopener">LinkedIn</a></dd></div>
   </dl>
