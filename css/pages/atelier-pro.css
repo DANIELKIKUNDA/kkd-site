@@ -1771,3 +1771,29 @@ a.mobile-frame:focus-visible {
     padding: 70px 46px;
   }
 }
+
+/* Fenêtre de PC étroite : le menu reste sur une seule ligne. */
+@media (min-width: 960px) and (max-width: 1180px) {
+  .navbar {
+    gap: 8px;
+  }
+
+  .menu {
+    gap: 0;
+  }
+
+  .menu a,
+  .nav-more-toggle {
+    font-size: 0.86rem;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .navbar .btn {
+    font-size: 0.86rem;
+    margin-left: 4px;
+    padding-left: 14px;
+    padding-right: 14px;
+    white-space: nowrap;
+  }
+}
