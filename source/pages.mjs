@@ -260,15 +260,15 @@ ${appel('Voyez EduSync avec la structure de votre école.', 'Dites-nous vos sect
 </div></section>
 
 <section class="partie" id="ecrans"><div class="cadre">
-  <h2>Les écrans</h2>
+  <h2>Les écrans</h2><p class="intro">Captures d’un atelier de démonstration, avec des données d’essai.</p>
   <div class="galerie">
 ${[
+  ['01-dashboard-proprietaire', 'Tableau de bord', 'L’état de l’atelier pour le propriétaire'],
   ['05-commandes', 'Commandes', 'Délais et soldes en attente'],
   ['06-detail-commande', 'Détail d’une commande', 'Habits, mesures et paiements'],
   ['07-retouches', 'Retouches', 'Dépôts, dates et soldes'],
   ['08-dossiers-clients', 'Dossiers', 'Familles, groupes et clients'],
   ['04-caisse-intelligente', 'Caisse', 'Entrées, dépenses et résultat du jour'],
-  ['09-stock-et-vente', 'Stock et ventes', 'Articles, prix et seuils'],
 ].map(([f, t, x]) => `    <figure><a href="assets/captures/desktop-${f}.webp" data-agrandir><img src="assets/captures/desktop-${f}.webp" width="1440" height="960" alt="AtelierPro, écran ${t}" loading="lazy"></a><figcaption><strong>${t}</strong> ${x}</figcaption></figure>`).join('\n')}
   </div>
 </div></section>
